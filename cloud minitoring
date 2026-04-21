@@ -1,0 +1,105 @@
+🌐 What You’re Doing (Simple Idea)
+You will:
+1.	Create a Virtual Machine (VM) in Google Cloud 
+2.	Use a startup script to: 
+o	Update system packages 
+o	Install Apache Web Server 
+3.	Open the VM in browser → see a web page 🎉 
+________________________________________
+🧠 Key Concepts (Very Simple)
+•	Startup Script → Runs automatically when VM starts 
+•	Apache → Web server to host websites 
+•	HTTP Traffic → Needed to access website 
+________________________________________
+🚀 COMPLETE STEP-BY-STEP GUIDE
+________________________________________
+✅ Step 1: Go to VM Instances
+1.	Open:
+Navigation Menu (☰) → Compute Engine → VM instances 
+2.	Click:
+👉 Create Instance 
+________________________________________
+✅ Step 2: Configure VM
+________________________________________
+🔹 Basic Settings
+Field	Value
+Name	apache-vm
+Region	us-central1
+Zone	us-central1-a
+________________________________________
+🔹 Machine Type
+Field	Value
+Series	E2
+Machine	e2-micro
+________________________________________
+✅ Step 3: Allow Web Traffic (IMPORTANT 🔥)
+Find:
+✔️ Allow HTTP traffic → ✅ CHECK THIS
+👉 This automatically creates firewall rule
+________________________________________
+✅ Step 4: Add Startup Script
+Scroll down and click:
+👉 Advanced options
+Then go to:
+👉 Management → Startup script
+________________________________________
+✏️ Paste This Script:
+#! /bin/bash
+apt-get update
+apt-get install -y apache2
+systemctl start apache2
+systemctl enable apache2
+echo "<h1>Welcome to Google Cloud Apache Server</h1>" > /var/www/html/index.html
+________________________________________
+🔍 What This Script Does
+•	Updates system 
+•	Installs Apache 
+•	Starts Apache 
+•	Creates a web page 
+________________________________________
+✅ Step 5: Create VM
+Click:
+👉 Create
+⏳ Wait 1–2 minutes
+________________________________________
+🌐 Step 6: Open Website
+1.	Go to VM instances 
+2.	Find your VM → apache-vm 
+3.	Click:
+👉 External IP 
+________________________________________
+🎉 You should see:
+Welcome to Google Cloud Apache Server
+________________________________________
+🔍 Step 7: Verify Startup Script Worked
+1.	Click VM → Logs 
+2.	Check:
+👉 Startup script logs 
+________________________________________
+📊 (Cloud Monitoring Part)
+Even though the title says “Monitoring”:
+Google automatically enables Google Cloud Monitoring
+You can check:
+1.	Go to:
+Monitoring → Dashboards 
+2.	View: 
+o	CPU usage 
+o	Network traffic 
+o	VM metrics 
+________________________________________
+⚠️ Common Mistakes
+❌ Forgetting to check Allow HTTP traffic
+❌ Wrong startup script format
+❌ Not waiting for VM to fully start
+❌ Opening SSH instead of External IP
+________________________________________
+🧾 Final Summary (Exam Style)
+You:
+•	Created a Compute Engine VM 
+•	Used a startup script to automate: 
+o	Package update 
+o	Apache installation 
+•	Hosted a web page 
+•	Verified using browser 
+•	Observed metrics in monitoring 
+
